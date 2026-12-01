@@ -397,6 +397,19 @@ th { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1
   .top { padding-left: 12px; }
   body { font-size: 16px; }
 }
+/* Phones (founder's Galaxy, 360 px, 1 Dec, ARR-188): the header needed about 332 px of its 296
+   and broke onto two lines, the buttons spilling past the bar. Keep it on one line: less side
+   space, a smaller word mark, and on the narrowest phones (320 px) the tile alone. Buttons stay 44 px. */
+@media (max-width: 420px) {
+  .top-wrap { padding: 12px 12px 0; }
+  .top { flex-wrap: nowrap; gap: 12px; padding: 8px 8px 8px 10px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand > span:last-child { font-size: 24px; }
+  .actions { gap: 6px; flex-shrink: 0; }
+}
+@media (max-width: 340px) {
+  .brand > span:last-child { display: none; }
+}
 
 /* ---- Hero, centred (founder, 13 Nov): label, headline with an arrow capsule, text, badges,
    then a fan of three phones (light, the page's mode, dark) going into the lime band. ---- */
