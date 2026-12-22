@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.arranko",
+      "sha256_cert_fingerprints": [
+        "E2:B0:0A:C0:4D:B4:55:D3:95:69:B7:CE:1F:F4:4E:CE:5D:74:62:EC:E7:5C:6B:3B:70:7D:85:C1:26:94:8B:B4"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.arranko.test",
+      "sha256_cert_fingerprints": [
+        "BD:72:5B:63:46:64:78:B5:A4:6E:FA:65:5E:58:FB:64:47:B4:BB:D8:AD:9D:CA:B1:8C:56:7F:9B:71:03:F9:A7"
+      ]
+    }
+  }
+]
