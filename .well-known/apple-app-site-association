@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TYFYPSX2VW.app.arranko"],
+        "components": [
+          { "/": "/reset-password", "comment": "Password reset link (ARR-170)" },
+          { "/": "/reset-password/" }
+        ]
+      },
+      {
+        "appIDs": ["TYFYPSX2VW.app.arranko.test"],
+        "components": [
+          { "/": "/test/reset-password", "comment": "Test app's reset link (ARR-170)" },
+          { "/": "/test/reset-password/" }
+        ]
+      }
+    ]
+  }
+}

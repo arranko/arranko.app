@@ -71,13 +71,26 @@ PAGES = {
                ("Your data", "Delete your account",
                 "You can delete your arranko account and everything in it at any time, in the app or by email.", False), False),
     },
+    # Where the password-reset link lands when arranko doesn't open by itself (ARR-170): on a
+    # computer, or a phone without arranko. The phone's app catches these addresses first
+    # (verified links, .well-known/); the test app has its own under /test/.
+    "reset": {
+        "es": ("reset-password/index.html", "Nueva contraseña · arranko", "Abre este enlace en el móvil donde tienes arranko.",
+               ("arranko", "Abre el enlace en tu móvil", "Este enlace abre arranko para que elijas una contraseña nueva. / This link opens arranko so you can choose a new password.", False), False),
+    },
+    "reset-test": {
+        "es": ("test/reset-password/index.html", "Nueva contraseña (pruebas) · arranko", "Abre este enlace en el móvil donde tienes arranko Test.",
+               ("arranko Test", "Abre el enlace en tu móvil", "Este enlace abre arranko Test para que elijas una contraseña nueva. / This link opens arranko Test so you can choose a new password.", False), False),
+    },
     "404": {
         "es": ("404.html", "Página no encontrada · arranko", "Esta página no existe.",
                ("404", "Página no encontrada", "Esta página no existe. / This page doesn't exist.", False), False),
     },
 }
 BODY_FILE = {"home": "index", "privacy": {"es": "privacidad", "en": "privacy"}, "terms": {"es": "terminos", "en": "terms"},
-             "support": {"es": "ayuda", "en": "support"}, "delete": {"es": "borrar-cuenta", "en": "delete-account"}, "404": "404"}
+             "support": {"es": "ayuda", "en": "support"}, "delete": {"es": "borrar-cuenta", "en": "delete-account"}, "404": "404",
+             "reset": "reset-password", "reset-test": "reset-password-test"}
+NOINDEX = ("404", "reset", "reset-test")  # kept out of Google and of the sitemap
 
 T = {
     "es": {"legal": [("privacy", "Política de privacidad"), ("terms", "Términos de uso"), ("support", "Ayuda"), ("delete", "Borrar tu cuenta")],
@@ -228,7 +241,7 @@ for key, langs in PAGES.items():
         alternates = "".join('<link rel="alternate" hreflang="%s" href="https://arranko.app%s">' % (l, url(key, l)) for l in langs)
         # Search (ARR-162): the page's own address, Spanish as the default language, share data,
         # and the 404 kept out of Google.
-        if key == "404":
+        if key in NOINDEX:
             seo = '<meta name="robots" content="noindex">'
         else:
             seo = ('<link rel="canonical" href="%s%s">' % (SITE, url(key, lang))
@@ -306,7 +319,7 @@ for key, langs in PAGES.items():
 # so a new page lands in it by itself. The 404 page is left out.
 entries = []
 for key, langs in PAGES.items():
-    if key == "404":
+    if key in NOINDEX:
         continue
     links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, url(key, l)) for l in langs)
     links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, url(key, "es"))
