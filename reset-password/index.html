@@ -57,7 +57,7 @@
    phone can't hand the link to the app by itself. The button passes it on.
    Never on Android, where only the verified link may open the app (ARR-170). */
 (function () {
-  if (!/iPhone|iPad|iPod/.test(navigator.userAgent) || location.hash.indexOf("token_hash=") === -1) return;
+  if (!/iPhone|iPad|iPod/.test(navigator.userAgent) || !/(token_hash|access_token)=/.test(location.hash)) return;
   var p = document.getElementById("open-app");
   p.querySelector("a").href = "arranko://reset-password" + location.hash;
   p.hidden = false;
