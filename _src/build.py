@@ -1,4 +1,4 @@
-"""Writes the arranko.app pages, in Spanish (main) and English, with one shared header, footer
+"""Writes the arranko.app pages, in Spanish (main), English and Portuguese (Portugal), with one shared header, footer
 and page head. Change a text in _src/bodies/<lang>/<page>.html (or a page's title/lead below),
 then run from the repository root:
     python3 _src/build.py
@@ -17,7 +17,11 @@ def version(name):
 
 BODIES = pathlib.Path(__file__).parent / "bodies"
 DRAFT = False  # True shows a "waiting for approval" banner on the legal pages (founder approved them 13 Nov, ARR-32)
-UPDATED = {"es": "20 de noviembre de 2026", "en": "20 November 2026"}
+UPDATED = {"es": "20 de noviembre de 2026", "en": "20 November 2026", "pt": "20 de novembro de 2026"}
+# Each language: what the page and Google call it, and its name on the header's language list.
+HTML_LANG = {"es": "es", "en": "en", "pt": "pt-PT"}
+OG_LOCALE = {"es": "es_ES", "en": "en_GB", "pt": "pt_PT"}
+LANG_NAME = {"es": "Español", "en": "English", "pt": "Português"}
 
 ISO = ('<g transform="skewX(-12) translate(22 0)" fill="currentColor">'
        '<rect class="c1" x="48" y="95" width="24" height="65" rx="11"/><rect class="c2" x="78" y="138" width="44" height="22" rx="11"/>'
@@ -25,7 +29,7 @@ ISO = ('<g transform="skewX(-12) translate(22 0)" fill="currentColor">'
        '<rect class="c5" x="130" y="48" width="24" height="112" rx="11"/></g>')
 LOGO = '<svg viewBox="34 46 134 116" aria-hidden="true" focusable="false">%s</svg>' % ISO
 
-# Each page exists in both languages: key -> {lang: (path, title, description, head, toc)}
+# Each page exists in every language: key -> {lang: (path, title, description, head, toc)}
 # head = (eyebrow, h1, lead, show the date) or None for the home page.
 PAGES = {
     "home": {
@@ -33,6 +37,8 @@ PAGES = {
                "La app de nutrición con inteligencia artificial: haz una foto y conoce al instante las calorías y macros de lo que comes.", None, False),
         "en": ("en/index.html", "arranko · Calories and macros with AI, from a photo",
                "The nutrition app with artificial intelligence: take a photo and see the calories and macros of what you eat in an instant.", None, False),
+        "pt": ("pt/index.html", "arranko · Calorias e macros com IA, numa foto",
+               "A app de nutrição com inteligência artificial: tira uma foto e vê logo as calorias e os macros do que comes.", None, False),
     },
     "privacy": {
         "es": ("privacidad/index.html", "Política de privacidad · arranko",
@@ -46,6 +52,12 @@ PAGES = {
                ("Legal", "Privacy Policy",
                 "arranko helps you log what you eat and see your calories and macros. To do that it keeps some personal data, "
                 "including data about your body. Here is what we keep, why, who helps us, and how you stay in control.", True), True),
+        "pt": ("pt/privacidade/index.html", "Política de Privacidade · arranko",
+               "O que a arranko guarda, para quê, quem nos ajuda e como ver, exportar ou eliminar os teus dados.",
+               ("Legal", "Política de Privacidade",
+                "A arranko ajuda-te a registar o que comes e a ver as tuas calorias e macros. Para isso guarda alguns dados "
+                "pessoais, incluindo dados sobre o teu corpo. Aqui está o que guardamos, para quê, quem nos ajuda e como "
+                "manténs o controlo.", True), True),
     },
     "terms": {
         "es": ("terminos/index.html", "Términos de uso · arranko", "Las normas para usar arranko.",
@@ -54,12 +66,17 @@ PAGES = {
         "en": ("terms/index.html", "Terms of Use · arranko", "The rules for using arranko.",
                ("Legal", "Terms of Use",
                 "The rules for using arranko. By creating an account you agree to them and to our Privacy Policy.", True), True),
+        "pt": ("pt/termos/index.html", "Termos de Utilização · arranko", "As regras para usar a arranko.",
+               ("Legal", "Termos de Utilização",
+                "As regras para usar a arranko. Ao criares uma conta aceitas estes termos, tal como a nossa Política de Privacidade.", True), True),
     },
     "support": {
         "es": ("ayuda/index.html", "Ayuda · arranko", "Consigue ayuda con arranko.",
                ("Ayuda", "Ayuda", "¿Algo no funciona o tienes una pregunta? Leemos todos los mensajes.", False), False),
         "en": ("support/index.html", "Support · arranko", "Get help with arranko.",
                ("Help", "Support", "Something not working, or a question? We read every message.", False), False),
+        "pt": ("pt/ajuda/index.html", "Ajuda · arranko", "Obtém ajuda com a arranko.",
+               ("Ajuda", "Ajuda", "Algo não funciona ou tens uma pergunta? Lemos todas as mensagens.", False), False),
     },
     "delete": {
         "es": ("borrar-cuenta/index.html", "Borrar tu cuenta · arranko",
@@ -70,6 +87,10 @@ PAGES = {
                "How to delete your arranko account and everything in it, with or without the app.",
                ("Your data", "Delete your account",
                 "You can delete your arranko account and everything in it at any time, in the app or by email.", False), False),
+        "pt": ("pt/eliminar-conta/index.html", "Eliminar a tua conta · arranko",
+               "Como eliminar a tua conta da arranko e tudo o que ela contém, com ou sem a app.",
+               ("Os teus dados", "Eliminar a tua conta",
+                "Podes eliminar a tua conta da arranko e tudo o que ela contém quando quiseres, na app ou por e-mail.", False), False),
     },
     # Where the password-reset link lands when arranko doesn't open by itself (ARR-170): on a
     # computer, or a phone without arranko. The phone's app catches these addresses first
@@ -87,8 +108,8 @@ PAGES = {
                ("404", "Página no encontrada", "Esta página no existe. / This page doesn't exist.", False), False),
     },
 }
-BODY_FILE = {"home": "index", "privacy": {"es": "privacidad", "en": "privacy"}, "terms": {"es": "terminos", "en": "terms"},
-             "support": {"es": "ayuda", "en": "support"}, "delete": {"es": "borrar-cuenta", "en": "delete-account"}, "404": "404",
+BODY_FILE = {"home": "index", "privacy": {"es": "privacidad", "en": "privacy", "pt": "privacidade"}, "terms": {"es": "terminos", "en": "terms", "pt": "termos"},
+             "support": {"es": "ayuda", "en": "support", "pt": "ajuda"}, "delete": {"es": "borrar-cuenta", "en": "delete-account", "pt": "eliminar-conta"}, "404": "404",
              "reset": "reset-password", "reset-test": "reset-password-test"}
 NOINDEX = ("404", "reset", "reset-test")  # kept out of Google and of the sitemap
 
@@ -96,15 +117,21 @@ T = {
     "es": {"legal": [("privacy", "Política de privacidad"), ("terms", "Términos de uso"), ("support", "Ayuda"), ("delete", "Borrar tu cuenta")],
            "menu": [("#como-funciona", "Cómo funciona"), ("#funciones", "Funciones"), ("#preguntas", "Preguntas")],
            "cta": "Síguenos", "draft": "Borrador: estos textos esperan aprobación.", "toc": "En esta página",
-           "updated": "Última actualización", "theme": "Cambiar entre modo claro y oscuro", "other": "EN",
-           "other_label": "English", "home": "arranko, inicio", "menu_label": "Menú",
+           "updated": "Última actualización", "theme": "Cambiar entre modo claro y oscuro", "language": "Idioma",
+           "home": "arranko, inicio", "menu_label": "Menú",
            "tag": "La app de nutrición con IA: calorías y macros en una foto."},
     "en": {"legal": [("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("support", "Support"), ("delete", "Delete your account")],
            "menu": [("#how-it-works", "How it works"), ("#features", "Features"), ("#faq", "Questions")],
            "cta": "Follow us", "draft": "Draft: these texts are waiting for approval.", "toc": "On this page",
-           "updated": "Last updated", "theme": "Switch between light and dark mode", "other": "ES",
-           "other_label": "Español", "home": "arranko, home", "menu_label": "Menu",
+           "updated": "Last updated", "theme": "Switch between light and dark mode", "language": "Language",
+           "home": "arranko, home", "menu_label": "Menu",
            "tag": "The AI nutrition app: calories and macros from a photo."},
+    "pt": {"legal": [("privacy", "Política de Privacidade"), ("terms", "Termos de Utilização"), ("support", "Ajuda"), ("delete", "Eliminar a tua conta")],
+           "menu": [("#como-funciona", "Como funciona"), ("#funcionalidades", "Funcionalidades"), ("#perguntas", "Perguntas")],
+           "cta": "Segue-nos", "draft": "Rascunho: estes textos aguardam aprovação.", "toc": "Nesta página",
+           "updated": "Última atualização", "theme": "Mudar entre modo claro e escuro", "language": "Idioma",
+           "home": "arranko, início", "menu_label": "Menu",
+           "tag": "A app de nutrição com IA: calorias e macros numa foto."},
 }
 INSTAGRAM = "https://www.instagram.com/arrankoapp/"
 SITE = "https://arranko.app"
@@ -134,7 +161,7 @@ def brand_data(lang):
     import json
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE + "/#website", "name": "arranko", "alternateName": ["arranko.app", "arranko app"],
-         "url": SITE + "/", "inLanguage": ["es", "en"], "publisher": {"@id": SITE + "/#organization"}},
+         "url": SITE + "/", "inLanguage": ["es", "en", "pt-PT"], "publisher": {"@id": SITE + "/#organization"}},
         {"@type": "Organization", "@id": SITE + "/#organization", "name": "arranko", "url": SITE + "/",
          "logo": SITE + "/apple-touch-icon.png", "email": "support@arranko.app", "sameAs": PROFILES},
     ]}
@@ -219,8 +246,10 @@ for key, langs in PAGES.items():
         name = BODY_FILE[key] if isinstance(BODY_FILE[key], str) else BODY_FILE[key][lang]
         body = label_tables((BODIES / lang / (name + ".html")).read_text().strip())
         is_home = key == "home"
-        other = "en" if lang == "es" else "es"
-        other_url = url(key, other) if other in langs else url("home", other)
+        # The same page in the other languages (their home when it has none), under a button with this one's code.
+        lang_list = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
+            url(key, l) if l in langs else url("home", l), HTML_LANG[l], HTML_LANG[l],
+            ' aria-current="true"' if l == lang else "", LANG_NAME[l]) for l in LANG_NAME)
         home_url = url("home", lang)
         if head:
             eyebrow, h1, lead, dated = head
@@ -238,7 +267,7 @@ for key, langs in PAGES.items():
         banner = '<div class="draft">%s</div>' % t["draft"] if DRAFT and key in ("privacy", "terms", "support", "delete") else ""
         menu = "".join('<a href="%s%s">%s</a>' % ("" if is_home else home_url, href, label) for href, label in t["menu"])
         legal = "".join('<a href="%s">%s</a>' % (url(k, lang), label) for k, label in t["legal"])
-        alternates = "".join('<link rel="alternate" hreflang="%s" href="https://arranko.app%s">' % (l, url(key, l)) for l in langs)
+        alternates = "".join('<link rel="alternate" hreflang="%s" href="https://arranko.app%s">' % (HTML_LANG[l], url(key, l)) for l in langs)
         # Search (ARR-162): the page's own address, Spanish as the default language, share data,
         # and the 404 kept out of Google.
         if key in NOINDEX:
@@ -248,13 +277,13 @@ for key, langs in PAGES.items():
                    + '<link rel="alternate" hreflang="x-default" href="%s%s">' % (SITE, url(key, "es"))
                    + '<meta property="og:url" content="%s%s">' % (SITE, url(key, lang))
                    + '<meta property="og:type" content="website"><meta property="og:site_name" content="arranko">'
-                   + '<meta property="og:locale" content="%s">' % ("es_ES" if lang == "es" else "en_GB"))
+                   + '<meta property="og:locale" content="%s">' % OG_LOCALE[lang])
             if is_home:
                 seo += brand_data(lang)
         body_class = "home" if is_home else "inner"
         splash = SPLASH if is_home else ""
         page = f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{HTML_LANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -284,7 +313,7 @@ for key, langs in PAGES.items():
 <nav class="menu" id="site-menu" aria-label="Menu">{menu}</nav>
 <div class="actions">
 <button class="theme" type="button" aria-label="{t['theme']}">{THEME_ICON}</button>
-<a class="lang" href="{other_url}" hreflang="{other}" lang="{other}" aria-label="{t['other_label']}">{t['other']}</a>
+<details class="langs"><summary class="lang" aria-label="{t['language']}: {LANG_NAME[lang]}">{lang.upper()}</summary><nav aria-label="{t['language']}">{lang_list}</nav></details>
 <a class="cta" href="{INSTAGRAM}">{t['cta']}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="{t['menu_label']}"><span></span><span></span></button>
 </div>
@@ -321,7 +350,7 @@ entries = []
 for key, langs in PAGES.items():
     if key in NOINDEX:
         continue
-    links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, url(key, l)) for l in langs)
+    links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HTML_LANG[l], SITE, url(key, l)) for l in langs)
     links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, url(key, "es"))
     for lang in langs:
         entries.append("<url><loc>%s%s</loc>%s</url>" % (SITE, url(key, lang), links))
