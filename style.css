@@ -481,6 +481,9 @@ th { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1
 .c-pill.c-date { background: transparent; border: 1px solid var(--scr-edge); color: var(--scr-text); font-weight: 600; }
 .c-name { font-size: 26px; font-weight: 600; padding: 0 4px 8px; border-bottom: 1.5px solid var(--scr-edge); }
 .c-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+/* "Pequeno-almoço" needs more room: each button as wide as its word, as in the app. */
+.c-types:lang(pt) { grid-template-columns: repeat(4, auto); }
+.c-types:lang(pt) span { white-space: nowrap; }
 .c-types span { height: 44px; border-radius: 22px; border: 1px solid var(--scr-edge); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .c-types .on { background: var(--scr-text); color: var(--scr-bg); border-color: var(--scr-text); }
 .c-kcal { background: var(--lime); color: var(--black); border-radius: 28px; padding: 20px 22px; display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
