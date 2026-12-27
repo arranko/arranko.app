@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · arranko</title>
+<meta name="description" content="O que a arranko guarda, para quê, quem nos ajuda e como ver, exportar ou eliminar os teus dados.">
+<meta name="theme-color" content="#F4F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F0A" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Política de Privacidade · arranko">
+<meta property="og:description" content="O que a arranko guarda, para quê, quem nos ajuda e como ver, exportar ou eliminar os teus dados.">
+<meta property="og:image" content="https://arranko.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://arranko.app/privacidad/"><link rel="alternate" hreflang="en" href="https://arranko.app/privacy/"><link rel="alternate" hreflang="pt-PT" href="https://arranko.app/pt/privacidade/">
+<link rel="canonical" href="https://arranko.app/pt/privacidade/"><link rel="alternate" hreflang="x-default" href="https://arranko.app/privacidad/"><meta property="og:url" content="https://arranko.app/pt/privacidade/"><meta property="og:type" content="website"><meta property="og:site_name" content="arranko"><meta property="og:locale" content="pt_PT">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Light or dark: the person's choice from the switch, else the phone's setting. */
+(function () {
+  var d = document.documentElement;
+  try { var t = localStorage.getItem("arranko-theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+  /* Motion only when the script can run it; if motion.js never starts, show everything. */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  d.classList.add("motion");
+  setTimeout(function () { if (!d.classList.contains("motion-ready")) d.classList.remove("motion"); }, 2500);
+})();
+</script>
+<link rel="stylesheet" href="/style.css?v=36818bd9">
+<link rel="stylesheet" href="/motion.css?v=e27ded9c">
+</head>
+<body class="inner">
+
+
+<header class="top-wrap">
+<div class="top">
+<a class="brand" href="/pt/" aria-label="arranko, início"><span class="tile"><svg viewBox="34 46 134 116" aria-hidden="true" focusable="false"><g transform="skewX(-12) translate(22 0)" fill="currentColor"><rect class="c1" x="48" y="95" width="24" height="65" rx="11"/><rect class="c2" x="78" y="138" width="44" height="22" rx="11"/><rect class="c3" x="78" y="95" width="44" height="22" rx="11"/><rect class="c4" x="60" y="48" width="94" height="22" rx="11"/><rect class="c5" x="130" y="48" width="24" height="112" rx="11"/></g></svg></span><span>arranko</span></a>
+<nav class="menu" id="site-menu" aria-label="Menu"><a href="/pt/#como-funciona">Como funciona</a><a href="/pt/#funcionalidades">Funcionalidades</a><a href="/pt/#perguntas">Perguntas</a></nav>
+<div class="actions">
+<button class="theme" type="button" aria-label="Mudar entre modo claro e escuro"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<details class="langs"><summary class="lang" aria-label="Idioma: Português">PT</summary><nav aria-label="Idioma"><a href="/privacidad/" hreflang="es" lang="es">Español</a><a href="/privacy/" hreflang="en" lang="en">English</a><a href="/pt/privacidade/" hreflang="pt-PT" lang="pt-PT" aria-current="true">Português</a></nav></details>
+<a class="cta" href="https://www.instagram.com/arrankoapp/">Segue-nos</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="page-head"><p class="eyebrow">Legal</p><h1 class="display">Política de Privacidade</h1><p class="lead">A arranko ajuda-te a registar o que comes e a ver as tuas calorias e macros. Para isso guarda alguns dados pessoais, incluindo dados sobre o teu corpo. Aqui está o que guardamos, para quê, quem nos ajuda e como manténs o controlo.</p><p class="meta">Última atualização: 20 de novembro de 2026</p></section><div class="doc"><nav class="toc" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#quem-esta-por-tras-da-arranko">Quem está por trás da arranko</a></li><li><a href="#o-que-guardamos">O que guardamos</a></li><li><a href="#porque-os-podemos-usar">Porque os podemos usar</a></li><li><a href="#estimativas-com-ia">Estimativas com IA</a></li><li><a href="#codigos-de-barras-e-lembretes">Códigos de barras e lembretes</a></li><li><a href="#relatorios-de-falhas-e-utilizacao-anonima">Relatórios de falhas e utilização anónima</a></li><li><a href="#quem-nos-ajuda">Quem nos ajuda</a></li><li><a href="#durante-quanto-tempo-os-guardamos">Durante quanto tempo os guardamos</a></li><li><a href="#os-teus-direitos">Os teus direitos</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#idade">Idade</a></li><li><a href="#este-site">Este site</a></li><li><a href="#alteracoes">Alterações</a></li></ol></nav><article class="prose"><div class="box lime">
+<p class="box-title">Em resumo</p>
+<ul>
+<li>Guardamos só o que a app precisa para funcionar: a tua conta, o teu perfil, os teus objetivos e o que registas.</li>
+<li>Uma foto, uma descrição escrita ou uma nota de voz é enviada ao Gemini, a IA da Google, só quando pedes uma estimativa e só depois de teres dito que sim na app.</li>
+<li>As fotos das tuas refeições são privadas: só tu as podes ver.</li>
+<li>Os teus dados ficam guardados na União Europeia. Nunca os vendemos, não há anúncios e não os usamos para treinar nenhuma IA.</li>
+<li>Podes eliminar a tua conta e tudo o que ela contém quando quiseres, na app.</li>
+</ul>
+</div>
+
+<h2 id="quem-esta-por-tras-da-arranko">Quem está por trás da arranko</h2>
+<p>A arranko é gerida por <strong>Zaymelith Bonalde</strong>, pessoa singular residente em Portugal, responsável pelo tratamento dos teus dados pessoais. Para qualquer assunto sobre os teus dados, escreve para <a href="mailto:privacy@arranko.app">privacy@arranko.app</a>.</p>
+<h2 id="o-que-guardamos">O que guardamos</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Dados</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><td data-label="Dados"><strong>Conta:</strong> o teu e-mail e a tua palavra-passe (guardada só em forma de hash, nunca legível)</td><td data-label="Para quê">Para iniciares sessão e para te enviarmos os e-mails da conta: confirmar o teu e-mail, repor a tua palavra-passe e avisar-te quando ela muda.</td></tr>
+<tr><td data-label="Dados"><strong>Perfil:</strong> idade, sexo, altura, peso, nível de atividade, objetivo, unidades, dia de descanso e lembretes</td><td data-label="Para quê">Para calcular os teus objetivos de calorias e macros e mostrá-los como escolheste.</td></tr>
+<tr><td data-label="Dados"><strong>O que registas:</strong> refeições (nome, quantidade, calorias, proteína, hidratos, gordura, refeição do dia e data), as fotos que adicionas, favoritos, registos de peso, a tua sequência e as tuas medalhas</td><td data-label="Para quê">É isso a app: o teu dia, o teu histórico e o teu progresso.</td></tr>
+<tr><td data-label="Dados"><strong>Plano e utilização:</strong> se tens Premium e quantas estimativas com IA usaste hoje e este mês</td><td data-label="Para quê">Para aplicar de forma justa os limites do Plano Grátis e do Premium.</td></tr>
+<tr><td data-label="Dados"><strong>Alimentos que não encontrámos:</strong> só o nome do alimento, sem nada que o ligue a ti</td><td data-label="Para quê">Para adicionar à nossa base de dados os alimentos que faltam.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A app também guarda uma cópia dos teus dados no teu telemóvel para funcionar sem ligação. Ao terminares sessão ou apagares a app, essa cópia é eliminada do telemóvel.</p>
+<p>A arranko não se liga à app Saúde da Apple nem ao Health Connect da Google, não usa a tua localização nem os teus contactos, e não tem cookies nem rastreadores publicitários.</p>
+
+<h2 id="porque-os-podemos-usar">Porque os podemos usar</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>O que fazemos</th><th>Base legal (RGPD)</th></tr></thead>
+<tbody>
+<tr><td data-label="O que fazemos">Gerir a tua conta e as funcionalidades da app</td><td data-label="Base legal (RGPD)">O nosso contrato contigo (artigo 6.º, n.º 1, alínea b))</td></tr>
+<tr><td data-label="O que fazemos">Guardar o teu peso, altura, idade, sexo e refeições, que são dados de saúde</td><td data-label="Base legal (RGPD)">O teu consentimento explícito, dado na app (artigo 9.º, n.º 2, alínea a))</td></tr>
+<tr><td data-label="O que fazemos">Enviar uma refeição à IA para a estimar</td><td data-label="Base legal (RGPD)">O teu consentimento explícito, pedido da primeira vez e que podes alterar nas Definições</td></tr>
+<tr><td data-label="O que fazemos">Relatórios de falhas e a segurança do serviço</td><td data-label="Base legal (RGPD)">O nosso interesse legítimo numa app que funcione e seja segura (artigo 6.º, n.º 1, alínea f))</td></tr>
+<tr><td data-label="O que fazemos">Contagens de utilização anónimas</td><td data-label="Base legal (RGPD)">O teu consentimento, que podes retirar com Partilhar utilização anónima nas Definições</td></tr>
+<tr><td data-label="O que fazemos">Guardar os registos que a lei exige</td><td data-label="Base legal (RGPD)">Obrigação legal (artigo 6.º, n.º 1, alínea c))</td></tr>
+</tbody>
+</table>
+</div>
+<p>Podes retirar um consentimento quando quiseres. Isso não afeta o que aconteceu antes; no caso dos dados de saúde, retirá-lo significa eliminar a tua conta, porque a app não pode funcionar sem eles.</p>
+
+<h2 id="estimativas-com-ia">Estimativas com IA</h2>
+<p>Quando pedes à arranko que estime uma refeição a partir de uma foto, de uma descrição escrita ou de uma nota de voz, enviamo-la através do nosso servidor ao <strong>Google Gemini</strong>, a IA da Google, que devolve os alimentos e as quantidades que vê. Isto só acontece quando pedes uma estimativa e só depois de teres dito que sim à pergunta que a app mostra da primeira vez. Podes desativá-lo nas Definições.</p>
+<p>Usamos o serviço pago da Google, em que a Google não usa o que enviamos para melhorar os seus produtos. A Google pode guardá-lo durante um tempo limitado para detetar abusos. Não guardamos as tuas notas de voz; uma foto só fica guardada se guardares a refeição com ela. Não usamos os teus dados para treinar nenhuma IA.</p>
+<p>Uma estimativa é uma sugestão que podes sempre alterar, e os teus objetivos vêm de fórmulas padrão com os dados que nos dás. A arranko não toma nenhuma decisão sobre ti com efeitos legais ou igualmente importantes.</p>
+
+<h2 id="codigos-de-barras-e-lembretes">Códigos de barras e lembretes</h2>
+<p>Quando lês um código de barras, a app procura o produto no <strong>Open Food Facts</strong>, uma base de dados de alimentos pública e gratuita. Só é enviado o número do código, nada sobre ti.</p>
+<p>Os lembretes de refeições e de peso são programados no teu próprio telemóvel; não enviamos notificações a partir de um servidor nem guardamos um identificador de notificações.</p>
+
+<h2 id="relatorios-de-falhas-e-utilizacao-anonima">Relatórios de falhas e utilização anónima</h2>
+<p>Se a app falhar, envia um relatório para a podermos corrigir: o erro, a versão da app e o modelo do telemóvel, nunca as tuas refeições, fotos ou dados do corpo. Usamos o <strong>Sentry</strong>, com servidores na UE.</p>
+<p>A app também conta como é usada, por exemplo que ecrãs são abertos e se as pessoas voltam, para a melhorarmos. Estas contagens usam um identificador aleatório que não é o teu nome nem o teu e-mail, e são guardadas pela <strong>PostHog</strong> nos seus servidores da UE. Podes pará-las quando quiseres com <strong>Partilhar utilização anónima</strong> nas Definições.</p>
+
+<h2 id="quem-nos-ajuda">Quem nos ajuda</h2>
+<p>Estes serviços tratam dados por nossa conta, só para fazerem o seu trabalho e com acordos de tratamento de dados:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Serviço</th><th>Para quê</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td data-label="Serviço">Supabase</td><td data-label="Para quê">Base de dados, início de sessão e fotos</td><td data-label="Onde">UE (Irlanda)</td></tr>
+<tr><td data-label="Serviço">Google Gemini</td><td data-label="Para quê">Estimativas de refeições com IA</td><td data-label="Onde">Servidores da Google, que podem estar fora da UE</td></tr>
+<tr><td data-label="Serviço">Resend</td><td data-label="Para quê">E-mails da conta</td><td data-label="Onde">Estados Unidos</td></tr>
+<tr><td data-label="Serviço">Sentry</td><td data-label="Para quê">Relatórios de falhas</td><td data-label="Onde">UE (Alemanha)</td></tr>
+<tr><td data-label="Serviço">PostHog</td><td data-label="Para quê">Contagens de utilização anónimas</td><td data-label="Onde">UE (Alemanha)</td></tr>
+<tr><td data-label="Serviço">Apple e Google</td><td data-label="Para quê">Lojas de apps e pagamentos do Premium, com as suas próprias políticas de privacidade</td><td data-label="Onde">Os seus próprios servidores</td></tr>
+</tbody>
+</table>
+</div>
+<p>Quando os dados saem da UE, são protegidos pelas cláusulas contratuais-tipo da Comissão Europeia ou pelo Quadro de Privacidade de Dados UE-EUA.</p>
+<p>Nunca vendemos os teus dados, nunca os partilhamos com anunciantes e nunca os usamos para mostrar anúncios. Só os partilhamos com a polícia ou um tribunal se a lei o exigir.</p>
+
+<h2 id="durante-quanto-tempo-os-guardamos">Durante quanto tempo os guardamos</h2>
+<ul>
+<li><strong>A tua conta e tudo o que registaste:</strong> até eliminares a tua conta. Ao eliminá-la, tudo é apagado de imediato; as nossas cópias de segurança são substituídas em 7 dias.</li>
+<li><strong>Relatórios de falhas:</strong> até 90 dias.</li>
+<li><strong>Contagens de utilização anónimas:</strong> até 12 meses.</li>
+<li><strong>E-mails da conta:</strong> a Resend guarda um registo de cada e-mail enviado até 30 dias.</li>
+<li><strong>E-mails que nos envias:</strong> o tempo necessário para te ajudar, e no máximo 2 anos.</li>
+</ul>
+
+<h2 id="os-teus-direitos">Os teus direitos</h2>
+<p>De acordo com o RGPD, podes:</p>
+<ul>
+<li><strong>Ver</strong> os dados que guardamos sobre ti e <strong>receber uma cópia</strong> num formato comum que possas levar para outro lado.</li>
+<li><strong>Corrigi-los:</strong> a maioria podes alterar tu na app.</li>
+<li><strong>Eliminá-los:</strong> Definições → Eliminar conta, ou vê <a href="/pt/eliminar-conta/">Eliminar a tua conta</a>.</li>
+<li><strong>Retirar o teu consentimento</strong> às estimativas com IA (Definições) ou à utilização anónima (Partilhar utilização anónima nas Definições).</li>
+<li><strong>Opor-te ou limitar</strong> a forma como usamos os teus dados.</li>
+</ul>
+<p>Escreve para <a href="mailto:privacy@arranko.app">privacy@arranko.app</a> a partir do e-mail da tua conta. Respondemos no prazo máximo de um mês. Se achas que fizemos algo mal, também podes apresentar queixa à autoridade portuguesa de proteção de dados, a <a href="https://www.cnpd.pt">CNPD</a>, ou à do teu país.</p>
+
+<h2 id="seguranca">Segurança</h2>
+<p>Os teus dados viajam cifrados (HTTPS) e a base de dados só deixa cada conta ler os seus próprios dados. As fotos das refeições são privadas e são mostradas com links que expiram ao fim de uma hora.</p>
+<p>Se alguma vez uma violação de segurança puser os teus dados em risco, avisamos a CNPD no prazo de 72 horas e a ti sem demora quando o risco para ti for elevado, como exige o RGPD.</p>
+
+<h2 id="idade">Idade</h2>
+<p>A arranko é para pessoas com 16 anos ou mais. Se achas que alguém mais novo tem uma conta, escreve-nos e eliminamo-la.</p>
+
+<h2 id="este-site">Este site</h2>
+<p>O arranko.app não usa cookies, nem analítica, nem rastreadores, e os tipos de letra são carregados a partir do próprio arranko.app. Está alojado no GitHub Pages, que pode registar os endereços IP das visitas por segurança.</p>
+
+<h2 id="alteracoes">Alterações</h2>
+<p>Se alterarmos esta política, atualizamos a data acima. Se a alteração for importante, por exemplo um novo serviço que trate os teus dados, avisamos-te na app antes de se aplicar.</p></article></div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand"><span class="tile"><svg viewBox="34 46 134 116" aria-hidden="true" focusable="false"><g transform="skewX(-12) translate(22 0)" fill="currentColor"><rect class="c1" x="48" y="95" width="24" height="65" rx="11"/><rect class="c2" x="78" y="138" width="44" height="22" rx="11"/><rect class="c3" x="78" y="95" width="44" height="22" rx="11"/><rect class="c4" x="60" y="48" width="94" height="22" rx="11"/><rect class="c5" x="130" y="48" width="24" height="112" rx="11"/></g></svg></span><p>A app de nutrição com IA: calorias e macros numa foto.</p></div>
+<div class="foot-links">
+<nav aria-label="Legal"><a href="/pt/privacidade/">Política de Privacidade</a><a href="/pt/termos/">Termos de Utilização</a><a href="/pt/ajuda/">Ajuda</a><a href="/pt/eliminar-conta/">Eliminar a tua conta</a></nav>
+<div class="social"><a href="https://www.instagram.com/arrankoapp/" aria-label="Instagram @arrankoapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@arrankoapp" aria-label="TikTok @arrankoapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://x.com/arrankoapp" aria-label="X @arrankoapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
+</div>
+</div>
+<p class="foot-word" aria-hidden="true">arranko</p>
+<p class="foot-copy">© 2026 arranko</p>
+</div>
+</footer>
+<script src="/motion.js?v=b9804852" defer></script>
+</body>
+</html>

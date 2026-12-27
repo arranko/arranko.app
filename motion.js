@@ -12,11 +12,20 @@
     try { localStorage.setItem("arranko-theme", next); } catch (e) {}
   });
 
+  // The language list closes on a tap outside it or Escape.
+  var langs = document.querySelector(".langs");
+  if (langs) {
+    document.addEventListener("click", function (e) { if (!langs.contains(e.target)) langs.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && langs.open) { langs.open = false; langs.querySelector("summary").focus(); } });
+  }
+
   // Phones in the hero: a tap, click, Enter or Space opens the phone big in the middle of the
   // screen (upright, as large as fits); ✕, a tap outside it or Escape closes it.
   var fans = document.querySelectorAll(".fan");
-  var closeLabel = d.lang === "es" ? "Cerrar" : "Close";
-  var openLabel = d.lang === "es" ? "Ver esta pantalla en grande" : "See this screen big";
+  // Words for screen readers, in the page's language.
+  function say(es, en, pt) { return d.lang === "es" ? es : d.lang === "pt-PT" ? pt : en; }
+  var closeLabel = say("Cerrar", "Close", "Fechar");
+  var openLabel = say("Ver esta pantalla en grande", "See this screen big", "Ver este ecrã em grande");
   function openViewer(fan) {
     var fig = fan.querySelector(".showcase");
     if (!fig) return;
@@ -70,7 +79,7 @@
   if (strip && fans.length) {
     var dots = document.createElement("div");
     dots.className = "fan-dots";
-    var dotLabel = d.lang === "es" ? "Pantalla %n de 3" : "Screen %n of 3";
+    var dotLabel = say("Pantalla %n de 3", "Screen %n of 3", "Ecrã %n de 3");
     fans.forEach(function (fan, i) {
       var b = document.createElement("button");
       b.type = "button";

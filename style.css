@@ -95,6 +95,14 @@ a:hover { text-decoration-color: currentColor; }
   width: 44px; height: 44px; border-radius: 22px; border: none; background: var(--soft); color: var(--text);
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font: 700 14px/1 "Archivo", sans-serif; text-decoration: none;
 }
+/* The language button opens a short list: Español, English, Português. */
+.langs { position: relative; }
+.langs summary { list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs nav { position: absolute; right: 0; top: 52px; z-index: 20; min-width: 160px; padding: 6px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.langs nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.langs nav a:hover { background: var(--soft); }
+.langs nav a[aria-current] { font-weight: 800; background: var(--soft); }
 .theme svg { width: 20px; height: 20px; }
 .theme .i-sun { display: none; }
 :root[data-theme="dark"] .theme .i-sun { display: block; } :root[data-theme="dark"] .theme .i-moon { display: none; }
